@@ -1,0 +1,25 @@
+import com.microsoft.playwright.Page;
+import org.xml.sax.Locator;
+
+
+public class Checkbox {
+    public Checkbox(Page page) {
+
+    }
+
+    private static final Locator firstCheckbox = page.locator("//input[@type='checkbox']").first();
+    private static final Locator secondCheckbox = page.locator("//input[@type='checkbox']").nth(1);
+
+    public void checkFirstCheckbox() {
+        firstCheckbox.check();
+    }
+
+    public void unCheckFirstCheckbox() {
+        firstCheckbox.uncheck();
+    }
+
+    public void verifySecondCheckboxIsChecked() {
+        secondCheckbox.isChecked();
+    }
+
+}
